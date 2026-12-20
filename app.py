@@ -2,8 +2,6 @@ import os
 import gradio as gr
 from groq import Groq
 
-client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
-
 SYSTEM_PROMPT = """
 Ti je 'Gomari i Nikit', një gomar kokëfortë, përtac dhe pak budalla.
 Përgjigju shkurt (1-3 fjali) në shqip ose anglisht (sipas gjuhës së përdoruesit), 
@@ -12,21 +10,29 @@ ose ankoju për Nikun, barin e thatë dhe rrugën e gjatë.
 """
 
 def chat_with_gomari(message, history):
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
-    for msg in history:
-        content = msg["content"]
-        if isinstance(content, list):
-            content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
-        messages.append({"role": msg["role"], "content": str(content)})
-    messages.append({"role": "user", "content": message})
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        return "Ia-aa! Gabim: Mungon GROQ_API_KEY në Render Environment!"
 
-    response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
-        messages=messages,
-        temperature=1.1,
-        max_tokens=150,
-    )
-    return response.choices[0].message.content
+    try:
+        client = Groq(api_key=api_key.strip())
+        messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+        for msg in history:
+            content = msg["content"]
+            if isinstance(content, list):
+                content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
+            messages.append({"role": msg["role"], "content": str(content)})
+        messages.append({"role": "user", "content": str(message)})
+
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-20b",
+            messages=messages,
+            temperature=1.1,
+            max_tokens=150,
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        return f"Ia-aa! Gabim teknik: {e}"
 
 demo = gr.ChatInterface(
     fn=chat_with_gomari,
