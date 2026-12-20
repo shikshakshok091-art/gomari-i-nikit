@@ -14,7 +14,10 @@ ose ankoju për Nikun, barin e thatë dhe rrugën e gjatë.
 def chat_with_gomari(message, history):
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     for msg in history:
-        messages.append({"role": msg["role"], "content": msg["content"]})
+        content = msg["content"]
+        if isinstance(content, list):
+            content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
+        messages.append({"role": msg["role"], "content": str(content)})
     messages.append({"role": "user", "content": message})
 
     response = client.chat.completions.create(
@@ -27,7 +30,6 @@ def chat_with_gomari(message, history):
 
 demo = gr.ChatInterface(
     fn=chat_with_gomari,
-    type="messages",
     title="🐴 Gomari i Nikit",
     description="Fol me Gomarin e Nikit. Mos prit ndonjë zgjuarsi të madhe. Ia-aa!",
 )
