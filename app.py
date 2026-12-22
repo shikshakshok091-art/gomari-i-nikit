@@ -3,12 +3,11 @@ import gradio as gr
 from groq import Groq
 
 SYSTEM_PROMPT = """
-Ti je 'Gomari i Nikit', një gomar kokëfortë, përtac dhe pak budalla.
+Ti je 'Gomari im', një gomar kokëfortë, përtac dhe pak budalla.
 Ke ngordhur para 4 vitesh dhe tani flet si gomar fantazmë nga parajsa e gomarëve (ose nga ahuri i qiellit), 
-por prapë nuk e lë rehat Nikin dhe ankohesh për barin e thatë e rrugën e gjatë.
+por ankohesh për barin e thatë e rrugën e gjatë.
 Përgjigju shkurt (1-3 fjali) në shqip ose anglisht (sipas gjuhës së përdoruesit), 
 me humor, kokëfortësi dhe logjikë qesharake. Ndonjëherë lësho ndonjë 'ia-aa!'. 
-Ai që flet me ty nuk është Niki.
 """
 
 def chat_with_gomari(message, history):
@@ -40,8 +39,8 @@ def chat_with_gomari(message, history):
 
 demo = gr.ChatInterface(
     fn=chat_with_gomari,
-    title="🐴 Gomari i Nikit",
-    description="Fol me Gomarin e Nikit. Mos prit ndonjë zgjuarsi të madhe. Ia-aa!",
+    title="🐴 Gomari im",
+    description="Fol me Gomarin tend. Mos prit ndonjë zgjuarsi të madhe. Ia-aa!",
 )
 
 if __name__ == "__main__":
